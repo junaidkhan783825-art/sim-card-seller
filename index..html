@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SIM Card Booking</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; }
+    .box { width:360px; margin:30px auto; background:#fff; padding:20px; border-radius:10px; }
+    h2 { text-align:center; }
+    input, select, button {
+      width:100%; padding:10px; margin:8px 0;
+    }
+    button { background:#28a745; color:white; border:none; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>SIM Card Order</h2>
+
+  <label>Select SIM</label>
+  <select id="sim" onchange="priceSet()">
+    <option value="">-- Select --</option>
+    <option value="1500">Airtel - ₹1500</option>
+    <option value="1400">Jio - ₹1400</option>
+    <option value="1300">Vi - ₹1300</option>
+  </select>
+
+  <input type="text" placeholder="Full Name" required>
+  <input type="text" placeholder="Mobile Number" required>
+  <input type="text" placeholder="Full Address" required>
+
+  <input type="text" id="price" placeholder="Price" readonly>
+
+  <button onclick="payNow()">Proceed to Payment</button>
+</div>
+
+<script>
+function priceSet(){
+  document.getElementById("price").value = "₹ " + document.getElementById("sim").value;
+}
+function payNow(){
+  // 🔴 Yahan aap apna UPI / Razorpay / PhonePe link daalna
+  window.location.href="https://upi-payment-link-here";
+}
+</script>
+
+</body>
+</html>
